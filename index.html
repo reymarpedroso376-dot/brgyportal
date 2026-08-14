@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Barangay Complaint & Feedback</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                🏛️
+            </div>
+
+            <div>
+                <h1>BARANGAY COMPLAINT & FEEDBACK</h1>
+                <p>Online Citizen Feedback and Complaint System</p>
+            </div>
+        </div>
+    </header>
+
+
+    <main class="container">
+
+        <section class="welcome-card">
+
+            <h2>Welcome</h2>
+
+            <p>
+                This website allows residents to submit complaints,
+                concerns, suggestions, and feedback directly to the
+                Barangay.
+            </p>
+
+            <div class="notice">
+                <strong>Important:</strong>
+                Please provide accurate information so the Barangay
+                can properly respond to your concern.
+            </div>
+
+        </section>
+
+
+        <section class="form-card">
+
+            <h2>Submit a Complaint or Feedback</h2>
+
+            <form id="complaintForm">
+
+                <div class="form-group">
+
+                    <label for="fullName">
+                        Full Name *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="contact">
+                            Contact Number *
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="contact"
+                            placeholder="09XXXXXXXXX"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="example@email.com"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="address">
+                        Address *
+                    </label>
+
+                    <textarea
+                        id="address"
+                        rows="3"
+                        placeholder="Enter your complete address"
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="category">
+                        Complaint / Feedback Type *
+                    </label>
+
+                    <select id="category" required>
+
+                        <option value="">
+                            -- Select Category --
+                        </option>
+
+                        <option value="Complaint">
+                            Complaint
+                        </option>
+
+                        <option value="Suggestion">
+                            Suggestion
+                        </option>
+
+                        <option value="Feedback">
+                            Feedback
+                        </option>
+
+                        <option value="Request">
+                            Barangay Service Request
+                        </option>
+
+                        <option value="Other">
+                            Other Concern
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="subject">
+                        Subject *
+                    </label>
+
+                    <input
+                        type="text"
+                        id="subject"
+                        placeholder="Short title of your concern"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="description">
+                        Description *
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="7"
+                        placeholder="Please describe your complaint or feedback..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="agreement">
+
+                    <input
+                        type="checkbox"
+                        id="agreement"
+                        required
+                    >
+
+                    <label for="agreement">
+                        I certify that the information I provided is
+                        true and accurate.
+                    </label>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    id="submitButton"
+                    class="submit-button"
+                >
+                    Submit Complaint
+                </button>
+
+            </form>
+
+
+            <div
+                id="loading"
+                class="loading hidden"
+            >
+                Submitting your complaint...
+            </div>
+
+
+            <div
+                id="successMessage"
+                class="success hidden"
+            >
+
+                <h3>✅ Submission Successful!</h3>
+
+                <p>
+                    Your complaint/feedback has been successfully
+                    submitted.
+                </p>
+
+                <p>
+                    Your reference number is:
+                </p>
+
+                <div
+                    id="referenceNumber"
+                    class="reference"
+                ></div>
+
+                <p>
+                    Please save this reference number for future
+                    follow-up.
+                </p>
+
+                <button
+                    onclick="resetForm()"
+                    class="new-button"
+                >
+                    Submit Another Concern
+                </button>
+
+            </div>
+
+
+            <div
+                id="errorMessage"
+                class="error hidden"
+            ></div>
+
+        </section>
+
+
+        <section class="information">
+
+            <h2>How It Works</h2>
+
+            <div class="steps">
+
+                <div class="step">
+                    <span>1</span>
+                    <h3>Submit</h3>
+                    <p>
+                        Fill out the complaint or feedback form.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <span>2</span>
+                    <h3>Receive Reference</h3>
+                    <p>
+                        You will receive a unique reference number.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <span>3</span>
+                    <h3>Barangay Review</h3>
+                    <p>
+                        Barangay personnel can review your concern.
+                    </p>
+                </div>
+
+                <div class="step">
+                    <span>4</span>
+                    <h3>Action</h3>
+                    <p>
+                        Your concern can be processed and addressed.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+
+        <p>
+            © 2026 Barangay Complaint & Feedback System
+        </p>
+
+        <p>
+            For official barangay concerns and services.
+        </p>
+
+    </footer>
+
+
+    <script type="module" src="app.js"></script>
+
+</body>
+</html>
